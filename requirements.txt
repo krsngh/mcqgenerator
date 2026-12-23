@@ -1,6 +1,7 @@
 streamlit
 pandas
 PyMuPDF
-langchain
+langchain-classic
+langchain-openai
 python-dotenv
 openai

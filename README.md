@@ -43,3 +43,8 @@ mcq_generator/
 3. Upload a PDF file.
 4. Enter the number of MCQs, subject, and tone.
 5. Click on "Generate Quiz" to extract MCQs and download the CSV file.
+
+## Tests
+
+   pip install pytest
+   python -m pytest

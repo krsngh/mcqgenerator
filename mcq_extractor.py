@@ -3,10 +3,9 @@ import json
 import os
 import pandas as pd
 import traceback
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts import PromptTemplate
-from langchain.chains import LLMChain, SequentialChain
-from langchain.callbacks import get_openai_callback
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import PromptTemplate
+from langchain_classic.chains import LLMChain, SequentialChain
 from dotenv import load_dotenv
 
 load_dotenv()  # take environment variables from .env.
@@ -86,14 +85,13 @@ def generate_and_evaluate_mcqs(uploaded_file, number, subject, tone):
         for page in doc:
             pdf_text += page.get_text()
 
-        with get_openai_callback() as cb:
-            response = generate_evaluate_chain({
-                "text": pdf_text,
-                "number": number,
-                "subject": subject,
-                "tone": tone,
-                "response_json": json.dumps(RESPONSE_JSON)
-            })
+        response = generate_evaluate_chain.invoke({
+            "text": pdf_text,
+            "number": number,
+            "subject": subject,
+            "tone": tone,
+            "response_json": json.dumps(RESPONSE_JSON)
+        })
 
         quiz = response.get("quiz")
         
