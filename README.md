@@ -13,6 +13,7 @@ This Streamlit application allows users to upload a PDF file, extract multiple-c
 mcq_generator/
 |-- app.py
 |-- mcq_extractor.py
+|-- quiz_parser.py
 |-- requirements.txt
 |-- README.md
 

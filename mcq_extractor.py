@@ -8,6 +8,7 @@ from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain, SequentialChain
 from langchain.callbacks import get_openai_callback
 from dotenv import load_dotenv
+from quiz_parser import parse_quiz
 
 load_dotenv()  # take environment variables from .env.
 
@@ -98,21 +99,10 @@ def generate_and_evaluate_mcqs(uploaded_file, number, subject, tone):
         quiz = response.get("quiz")
         
         # Debugging log to check the content of quiz
-        print("Quiz JSON content before cleaning:", quiz)
+        print("Quiz reply:", quiz)
         
-        # Remove any extraneous text (e.g., '### RESPONSE_JSON')
-        start_index = quiz.find("{")
-        if start_index != -1:
-            quiz = quiz[start_index:]
-        
-        # Debugging log to check the content of quiz after cleaning
-        print("Quiz JSON content after cleaning:", quiz)
+        quiz = parse_quiz(quiz)
 
-        if not quiz:
-            raise ValueError("Quiz content is empty")
-
-        quiz = json.loads(quiz)
-        
         quiz_table_data = []
         for key, value in quiz.items():
             mcq = value["mcq"]
